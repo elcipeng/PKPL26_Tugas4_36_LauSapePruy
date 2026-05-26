@@ -240,5 +240,3 @@ admin_panel/tests.py .................................(42 tests)
 - Test integrasi berjalan cukup lambat (~2.5 menit) karena setiap test yang menyentuh DB membuat ulang schema (pytest-django `--reuse-db` bisa dipakai untuk mempercepat di lain waktu).
 
 ---
-
-*Kelompok LauSapePruy — PKPL26/36 — Genap 2025/2026*

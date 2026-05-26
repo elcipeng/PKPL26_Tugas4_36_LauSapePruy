@@ -1131,7 +1131,8 @@ Seluruh query menggunakan Django ORM dengan parameterized query. Payload diperla
 txn_list = txn_list.filter(description__icontains=q)
 # ORM menghasilkan: WHERE description LIKE %q% (parameterized)
 ```
-
+![result](image.png)
+![no reaction from database](image-1.png)
 Tidak ada raw SQL di seluruh codebase, sehingga risiko SQL Injection praktis nol.
 
 ### 5.3 EXP-02 — CSRF Attack
@@ -1182,6 +1183,7 @@ Django `CsrfViewMiddleware` menolak semua request POST tanpa token valid dengan 
 def csrf_failure(request, reason=''):
     return render(request, 'csrf_failure.html', status=403)
 ```
+![result](image-2.png)
 
 ### 5.4 EXP-03 — Broken Authentication
 
@@ -1199,6 +1201,8 @@ def csrf_failure(request, reason=''):
 | `/admin-panel/users/` | 403 atau redirect | HTTP 403 Forbidden | MITIGATED |
 | `/admin-panel/teller/customers/` | 403 atau redirect | HTTP 403 Forbidden | MITIGATED |
 
+![result](image-3.png)
+
 #### 5.4.2 EXP-03b — Brute Force & Account Lockout
 
 **Langkah:**
@@ -1208,6 +1212,8 @@ def csrf_failure(request, reason=''):
 4. Amati pesan "Akun terkunci" pada percobaan ke-5.
 
 **Hasil: MITIGATED** — Akun terkunci otomatis setelah 5 percobaan gagal berturut-turut.
+
+![locked account](image-5.png)
 
 #### 5.4.3 EXP-03c — Account Lockout DoS
 
@@ -1231,7 +1237,7 @@ if user_obj.failed_login_count >= 5:
 # Tidak ada auto-unlock berbasis waktu
 # Tidak ada CAPTCHA setelah n percobaan
 ```
-
+![locked account](image-5.png)
 #### 5.4.4 EXP-03d — Rate Limit Bypass via X-Forwarded-For
 
 **Deskripsi:** `RateLimitMiddleware` memakai `X-Forwarded-For` untuk identifikasi IP. Header ini dapat dipalsukan klien.
@@ -1282,6 +1288,9 @@ for ($i = 1; $i -le 15; $i++) {
 
 Header `X-Forwarded-For` tidak divalidasi terhadap daftar trusted proxy. Setiap request dengan IP palsu dianggap berasal dari host berbeda, sehingga akumulator rate limit tidak pernah terisi penuh dan brute force tetap memungkinkan.
 
+![result](image-6.png)
+![result](image-7.png)
+
 ### 5.5 EXP-04 — Code Injection / XSS
 
 **Target:** `/accounts/login/` (field `username`)
@@ -1306,6 +1315,8 @@ value="&quot;&gt;&lt;script&gt;alert(&#x27;XSS&#x27;)&lt;/script&gt;"
 ```
 
 Karakter `"`, `<`, `>`, `'` dikonversi menjadi HTML entities sehingga tidak dapat dieksekusi sebagai kode. Temuan ZAP "User Controllable HTML Element Attribute - Potential XSS" hanya bersifat heuristic dan tidak dapat dieksploitasi.
+
+![result xss](image-8.png)
 
 ### 5.6 Ringkasan Eksploitasi
 
@@ -1450,4 +1461,5 @@ Dua kerentanan dengan tingkat risiko Sedang–Tinggi yang harus diprioritaskan u
 
 
 
-Link Video Demo & Penjelasan: 
+
+Link Video Demo & Penjelasan: https://youtu.be/VziA8vHzPxM

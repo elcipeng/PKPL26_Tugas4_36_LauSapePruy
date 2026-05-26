@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Data Nasabah — LauSape Bank{% endblock %}
+{% block content %}
+
+<div class="flex items-center justify-between mb-8">
+    <div>
+        <h1 class="text-2xl font-bold text-stone-900">Data Nasabah</h1>
+        <p class="text-stone-500 text-sm mt-1">Daftar nasabah dan rekening aktif</p>
+    </div>
+    <div class="flex gap-2">
+        <a href="{% url 'teller_open_account' %}"
+           class="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2.5 rounded-lg transition text-sm">
+            Buka Rekening
+        </a>
+        <a href="{% url 'teller_deposit' %}"
+           class="border border-stone-300 text-stone-700 hover:bg-stone-50 font-medium px-6 py-2.5 rounded-lg transition text-sm">
+            Setor Tunai
+        </a>
+    </div>
+</div>
+
+<!-- Table -->
+<div class="bg-white rounded-2xl border border-orange-100 overflow-hidden">
+    {% if accounts %}
+    <table class="w-full">
+        <thead>
+            <tr>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Username</th>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">No. Rekening</th>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Saldo</th>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for acc in accounts %}
+            <tr class="border-b border-stone-100 hover:bg-orange-50 transition">
+                <td class="px-4 py-3 text-sm font-medium text-stone-900">{{ acc.user.username }}</td>
+                <td class="px-4 py-3 text-sm font-mono text-stone-700">{{ acc.account_number }}</td>
+                <td class="px-4 py-3 text-sm font-semibold text-orange-600 whitespace-nowrap">Rp {{ acc.balance }}</td>
+                <td class="px-4 py-3">
+                    {% if acc.is_active %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Aktif</span>
+                    {% else %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-700">Nonaktif</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="py-16 text-center">
+        <p class="text-stone-400 text-sm">Belum ada nasabah terdaftar.</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

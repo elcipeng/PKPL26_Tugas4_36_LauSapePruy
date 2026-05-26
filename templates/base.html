@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LauSape Bank{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } }
+        }
+    </script>
+</head>
+<body class="bg-orange-50 min-h-full font-sans antialiased">
+
+    <nav class="bg-stone-950 shadow-lg">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'login' %}{% endif %}" class="flex items-center gap-2.5">
+                <div class="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-black text-sm">LS</span>
+                </div>
+                <span class="text-white font-bold text-lg tracking-tight">LauSape <span class="text-orange-400">Bank</span></span>
+            </a>
+
+            {% if user.is_authenticated %}
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <p class="text-white text-sm font-medium">{{ user.username }}</p>
+                    <p class="text-orange-400 text-xs capitalize">{{ user.role }}</p>
+                </div>
+                <div class="w-px h-8 bg-stone-700"></div>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="border border-stone-600 text-stone-300 hover:bg-stone-800 hover:text-white text-sm px-4 py-1.5 rounded-lg transition font-medium">
+                        Logout
+                    </button>
+                </form>
+            </div>
+            {% else %}
+            <a href="{% url 'login' %}" class="text-white hover:text-orange-400 font-medium text-sm transition">
+                Login
+            </a>
+            {% endif %}
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div class="max-w-6xl mx-auto px-6 mt-4 space-y-2">
+        {% for message in messages %}
+            {% if message.tags == 'success' %}
+                <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-lg text-sm flex justify-between items-center">
+            {% elif message.tags == 'error' %}
+                <div class="bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 rounded-lg text-sm flex justify-between items-center">
+            {% elif message.tags == 'warning' %}
+                <div class="bg-amber-50 border border-amber-200 text-amber-800 px-4 py-3 rounded-lg text-sm flex justify-between items-center">
+            {% else %}
+                <div class="bg-orange-50 border border-orange-200 text-orange-800 px-4 py-3 rounded-lg text-sm flex justify-between items-center">
+            {% endif %}
+                <span>{{ message }}</span>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main class="max-w-6xl mx-auto px-6 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="text-center text-stone-400 text-xs mt-16 pb-8">
+        © 2025 LauSape Bank · TK3 PKPL Kelompok 26/36
+    </footer>
+
+</body>
+</html>

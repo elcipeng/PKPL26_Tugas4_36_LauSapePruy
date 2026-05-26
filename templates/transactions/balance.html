@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Saldo — LauSape Bank{% endblock %}
+{% block content %}
+
+<div class="max-w-sm mx-auto">
+    <h1 class="text-2xl font-bold text-stone-900 mb-6">Cek Saldo</h1>
+
+    <div class="bg-stone-950 rounded-2xl p-8 relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-48 h-48 rounded-full bg-orange-500 opacity-10"></div>
+        <div class="absolute -right-4 bottom-0 w-32 h-32 rounded-full bg-orange-400 opacity-5"></div>
+        <p class="text-stone-400 text-sm relative z-10">Saldo Rekening</p>
+        <p class="text-4xl font-black text-orange-400 mt-1 relative z-10">Rp {{ account.balance }}</p>
+        <p class="text-stone-500 text-sm mt-4 font-mono relative z-10">{{ account.account_number }}</p>
+        <div class="mt-3 relative z-10">
+            {% if account.is_active %}
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Aktif</span>
+            {% else %}
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-700">Nonaktif</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="mt-6">
+        <a href="{% url 'dashboard' %}"
+           class="w-full block text-center border border-stone-300 text-stone-700 hover:bg-stone-50 font-medium px-6 py-2.5 rounded-lg transition text-sm">
+            Kembali ke Dashboard
+        </a>
+    </div>
+</div>
+
+{% endblock %}

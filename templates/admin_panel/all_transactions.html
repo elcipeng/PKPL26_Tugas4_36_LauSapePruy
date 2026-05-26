@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Semua Transaksi — LauSape Bank{% endblock %}
+{% block content %}
+
+<div class="flex items-center justify-between mb-8">
+    <div>
+        <h1 class="text-2xl font-bold text-stone-900">Semua Transaksi</h1>
+        <p class="text-stone-500 text-sm mt-1">Riwayat seluruh transaksi di sistem</p>
+    </div>
+</div>
+
+<!-- Tab nav -->
+<div class="flex gap-2 mb-6">
+    <a href="{% url 'manage_users' %}"
+       class="border border-stone-300 text-stone-700 hover:bg-stone-50 font-medium px-4 py-2 rounded-lg transition text-sm">
+        Kelola Pengguna
+    </a>
+    <a href="{% url 'all_transactions' %}"
+       class="bg-orange-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
+        Semua Transaksi
+    </a>
+    <a href="{% url 'audit_log' %}"
+       class="border border-stone-300 text-stone-700 hover:bg-stone-50 font-medium px-4 py-2 rounded-lg transition text-sm">
+        Audit Log
+    </a>
+</div>
+
+<!-- Table -->
+<div class="bg-white rounded-2xl border border-orange-100 overflow-hidden">
+    {% if txn_list %}
+    <table class="w-full">
+        <thead>
+            <tr>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Tanggal</th>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Nasabah</th>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Jenis</th>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Jumlah</th>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for txn in txn_list %}
+            <tr class="border-b border-stone-100 hover:bg-orange-50 transition">
+                <td class="px-4 py-3 text-xs text-stone-500 whitespace-nowrap">
+                    {{ txn.created_at|date:"d M Y" }}<br>{{ txn.created_at|date:"H:i" }}
+                </td>
+                <td class="px-4 py-3 text-sm font-medium text-stone-900">{{ txn.account.user.username }}</td>
+                <td class="px-4 py-3 text-sm text-stone-700 capitalize">{{ txn.transaction_type }}</td>
+                <td class="px-4 py-3 text-sm font-semibold text-stone-900 whitespace-nowrap">Rp {{ txn.amount }}</td>
+                <td class="px-4 py-3">
+                    {% if txn.status == 'success' %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Sukses</span>
+                    {% elif txn.status == 'failed' %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-700">Gagal</span>
+                    {% else %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Pending</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="py-16 text-center">
+        <p class="text-stone-400 text-sm">Belum ada transaksi di sistem.</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

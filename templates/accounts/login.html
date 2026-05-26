@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — LauSape Bank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']}}}}</script>
+</head>
+<body class="bg-orange-50 min-h-full font-sans antialiased">
+
+<div class="min-h-screen flex">
+    <!-- Kiri: brand panel -->
+    <div class="hidden lg:flex w-1/2 bg-stone-950 flex-col justify-between p-12">
+        <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center">
+                <span class="text-white font-black text-sm">LS</span>
+            </div>
+            <span class="text-white font-bold text-lg tracking-tight">LauSape <span class="text-orange-400">Bank</span></span>
+        </div>
+        <div>
+            <p class="text-3xl font-black text-white leading-tight">Kelola keuangan<br>Anda dengan aman.</p>
+            <p class="text-stone-400 text-sm mt-3">Transaksi mudah, keamanan terjaga.</p>
+            <div class="flex gap-2 mt-8">
+                <div class="w-3 h-3 rounded-full bg-orange-500"></div>
+                <div class="w-3 h-3 rounded-full bg-orange-400 opacity-60"></div>
+                <div class="w-3 h-3 rounded-full bg-orange-300 opacity-30"></div>
+            </div>
+        </div>
+        <p class="text-stone-600 text-xs">© 2025 LauSape Bank · TK3 PKPL</p>
+    </div>
+
+    <!-- Kanan: form area -->
+    <div class="flex-1 flex items-center justify-center p-8 bg-orange-50">
+        <div class="w-full max-w-md">
+
+            {% for message in messages %}
+                {% if message.tags == 'success' %}
+                    <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-lg text-sm mb-3">{{ message }}</div>
+                {% elif message.tags == 'error' %}
+                    <div class="bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 rounded-lg text-sm mb-3">{{ message }}</div>
+                {% elif message.tags == 'warning' %}
+                    <div class="bg-amber-50 border border-amber-200 text-amber-800 px-4 py-3 rounded-lg text-sm mb-3">{{ message }}</div>
+                {% else %}
+                    <div class="bg-orange-50 border border-orange-200 text-orange-800 px-4 py-3 rounded-lg text-sm mb-3">{{ message }}</div>
+                {% endif %}
+            {% endfor %}
+
+            <div class="bg-white rounded-2xl shadow-sm border border-orange-100 p-8">
+                <h1 class="text-2xl font-bold text-stone-900">Selamat datang kembali</h1>
+                <p class="text-stone-500 text-sm mt-1 mb-8">Masuk ke akun LauSape Bank Anda</p>
+
+                {% if form.non_field_errors %}
+                    <div class="bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 rounded-lg text-sm mb-6">
+                        {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+                    </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <label for="id_username" class="block text-sm font-medium text-stone-700 mb-1">Username</label>
+                        <input type="text" name="username" id="id_username" maxlength="150"
+                               value="{{ form.username.value|default:'' }}"
+                               class="w-full border border-stone-200 rounded-lg px-4 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition"
+                               placeholder="Masukkan username">
+                        {% for error in form.username.errors %}
+                            <p class="text-rose-600 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-2">
+                        <label for="id_password" class="block text-sm font-medium text-stone-700 mb-1">Password</label>
+                        <input type="password" name="password" id="id_password" maxlength="128"
+                               class="w-full border border-stone-200 rounded-lg px-4 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition"
+                               placeholder="Masukkan password">
+                        {% for error in form.password.errors %}
+                            <p class="text-rose-600 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <button type="submit"
+                            class="w-full mt-6 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2.5 rounded-lg transition text-sm">
+                        Masuk
+                    </button>
+                </form>
+
+                <p class="text-center text-sm text-stone-500 mt-5">
+                    Belum punya akun?
+                    <a href="{% url 'register' %}" class="text-orange-600 font-medium hover:underline">Daftar sekarang</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

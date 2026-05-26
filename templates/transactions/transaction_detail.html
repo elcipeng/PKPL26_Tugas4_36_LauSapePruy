@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Detail Transaksi — LauSape Bank{% endblock %}
+{% block content %}
+
+<div class="max-w-lg mx-auto">
+    <div class="flex items-center gap-3 mb-6">
+        <a href="{% url 'view_history' %}" class="text-stone-400 hover:text-orange-600 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+            </svg>
+        </a>
+        <h1 class="text-2xl font-bold text-stone-900">Detail Transaksi</h1>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-orange-100 p-8">
+        <dl>
+            <div class="flex justify-between items-center border-b border-stone-100 py-3">
+                <dt class="text-sm text-stone-500 font-medium">ID Transaksi</dt>
+                <dd class="text-xs text-stone-700 font-mono text-right max-w-xs truncate">{{ txn.transaction_id }}</dd>
+            </div>
+            <div class="flex justify-between items-center border-b border-stone-100 py-3">
+                <dt class="text-sm text-stone-500 font-medium">Jenis</dt>
+                <dd class="text-sm text-stone-900 font-semibold capitalize">{{ txn.transaction_type }}</dd>
+            </div>
+            <div class="flex justify-between items-center border-b border-stone-100 py-3">
+                <dt class="text-sm text-stone-500 font-medium">Jumlah</dt>
+                <dd class="text-lg font-black text-orange-600">Rp {{ txn.amount }}</dd>
+            </div>
+            <div class="flex justify-between items-center border-b border-stone-100 py-3">
+                <dt class="text-sm text-stone-500 font-medium">Status</dt>
+                <dd>
+                    {% if txn.status == 'success' %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Sukses</span>
+                    {% elif txn.status == 'failed' %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-700">Gagal</span>
+                    {% else %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Pending</span>
+                    {% endif %}
+                </dd>
+            </div>
+            <div class="flex justify-between items-center border-b border-stone-100 py-3">
+                <dt class="text-sm text-stone-500 font-medium">Deskripsi</dt>
+                <dd class="text-sm text-stone-900 font-semibold text-right">{{ txn.description|default:"—" }}</dd>
+            </div>
+            <div class="flex justify-between items-center py-3">
+                <dt class="text-sm text-stone-500 font-medium">Tanggal</dt>
+                <dd class="text-sm text-stone-900 font-semibold">{{ txn.created_at|date:"d F Y, H:i" }}</dd>
+            </div>
+        </dl>
+    </div>
+</div>
+
+{% endblock %}

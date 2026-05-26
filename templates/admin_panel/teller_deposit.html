@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Setor Tunai — LauSape Bank{% endblock %}
+{% block content %}
+
+<div class="max-w-md mx-auto">
+    <div class="flex items-center gap-3 mb-6">
+        <a href="{% url 'teller_customers' %}" class="text-stone-400 hover:text-orange-600 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+            </svg>
+        </a>
+        <h1 class="text-2xl font-bold text-stone-900">Setor Tunai</h1>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-orange-100 p-8">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-4">
+                <label for="id_account_number" class="block text-sm font-medium text-stone-700 mb-1">No. Rekening</label>
+                <input type="text" name="account_number" id="id_account_number" maxlength="20"
+                       value="{{ form.account_number.value|default:'' }}"
+                       class="w-full border border-stone-200 rounded-lg px-4 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition font-mono"
+                       placeholder="10 digit nomor rekening">
+                {% for error in form.account_number.errors %}
+                    <p class="text-rose-600 text-xs mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="mb-2">
+                <label for="id_amount" class="block text-sm font-medium text-stone-700 mb-1">Jumlah Setoran</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-4 flex items-center text-stone-400 text-sm font-medium">Rp</span>
+                    <input type="number" name="amount" id="id_amount" step="0.01" min="0.01"
+                           value="{{ form.amount.value|default:'' }}"
+                           class="w-full border border-stone-200 rounded-lg pl-10 pr-4 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition"
+                           placeholder="0">
+                </div>
+                {% for error in form.amount.errors %}
+                    <p class="text-rose-600 text-xs mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <button type="submit"
+                    class="w-full mt-6 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2.5 rounded-lg transition text-sm">
+                Setor
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

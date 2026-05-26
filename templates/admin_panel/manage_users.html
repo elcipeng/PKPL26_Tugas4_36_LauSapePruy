@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block title %}Kelola Pengguna — LauSape Bank{% endblock %}
+{% block content %}
+
+<div class="flex items-center justify-between mb-8">
+    <div>
+        <h1 class="text-2xl font-bold text-stone-900">Kelola Pengguna</h1>
+        <p class="text-stone-500 text-sm mt-1">Kelola akun dan status pengguna sistem</p>
+    </div>
+</div>
+
+<!-- Tab nav -->
+<div class="flex gap-2 mb-6">
+    <a href="{% url 'manage_users' %}"
+       class="bg-orange-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
+        Kelola Pengguna
+    </a>
+    <a href="{% url 'all_transactions' %}"
+       class="border border-stone-300 text-stone-700 hover:bg-stone-50 font-medium px-4 py-2 rounded-lg transition text-sm">
+        Semua Transaksi
+    </a>
+    <a href="{% url 'audit_log' %}"
+       class="border border-stone-300 text-stone-700 hover:bg-stone-50 font-medium px-4 py-2 rounded-lg transition text-sm">
+        Audit Log
+    </a>
+</div>
+
+<!-- Table -->
+<div class="bg-white rounded-2xl border border-orange-100 overflow-hidden">
+    {% if users %}
+    <table class="w-full">
+        <thead>
+            <tr>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Username</th>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left hidden sm:table-cell">Email</th>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Role</th>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left hidden md:table-cell">Login Gagal</th>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Status</th>
+                <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr class="border-b border-stone-100 hover:bg-orange-50 transition">
+                <td class="px-4 py-3 text-sm font-medium text-stone-900">{{ u.username }}</td>
+                <td class="px-4 py-3 text-sm text-stone-500 hidden sm:table-cell">{{ u.email|default:"—" }}</td>
+                <td class="px-4 py-3">
+                    {% if u.role == 'nasabah' %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-700">nasabah</span>
+                    {% elif u.role == 'teller' %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-700">teller</span>
+                    {% elif u.role == 'admin' %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-100 text-stone-600">admin</span>
+                    {% else %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-100 text-stone-600">{{ u.role }}</span>
+                    {% endif %}
+                </td>
+                <td class="px-4 py-3 text-sm hidden md:table-cell">
+                    {% if u.failed_login_count > 0 %}
+                        <span class="text-amber-600 font-semibold">{{ u.failed_login_count }}</span>
+                    {% else %}
+                        <span class="text-stone-400">0</span>
+                    {% endif %}
+                </td>
+                <td class="px-4 py-3">
+                    {% if u.is_locked %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-700">Terkunci</span>
+                    {% else %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Aktif</span>
+                    {% endif %}
+                </td>
+                <td class="px-4 py-3">
+                    {% if u.is_locked %}
+                    <form method="post" action="{% url 'unlock_user' u.pk %}" class="inline">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="bg-rose-600 hover:bg-rose-500 text-white font-semibold px-3 py-1 rounded-lg transition text-xs">
+                            Buka Kunci
+                        </button>
+                    </form>
+                    {% else %}
+                        <span class="text-stone-300 text-sm">—</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="py-16 text-center">
+        <p class="text-stone-400 text-sm">Tidak ada pengguna ditemukan.</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

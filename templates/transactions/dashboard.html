@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — LauSape Bank{% endblock %}
+{% block content %}
+
+<div class="flex items-start justify-between">
+    <h1 class="text-2xl font-bold text-stone-900">Selamat datang, {{ user.username }}</h1>
+    <span class="text-stone-400 text-sm mt-1">{% now "d F Y" %}</span>
+</div>
+
+{% if account %}
+
+    <!-- Balance card -->
+    <div class="bg-stone-950 rounded-2xl p-6 mt-6 relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-48 h-48 rounded-full bg-orange-500 opacity-10"></div>
+        <div class="absolute -right-4 bottom-0 w-32 h-32 rounded-full bg-orange-400 opacity-5"></div>
+        <p class="text-stone-400 text-sm relative z-10">Saldo Rekening</p>
+        <p class="text-4xl font-black text-white mt-1 relative z-10">Rp {{ account.balance }}</p>
+        <div class="flex items-end justify-between mt-4 relative z-10">
+            <p class="text-stone-500 text-sm font-mono">{{ account.account_number }}</p>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-700">
+                Rekening Aktif
+            </span>
+        </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <a href="{% url 'transfer_funds' %}"
+           class="bg-white rounded-xl border border-orange-100 p-5 flex flex-col items-center gap-3 hover:shadow-md hover:border-orange-300 transition cursor-pointer">
+            <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-orange-500">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>
+                </svg>
+            </div>
+            <span class="text-xs font-semibold text-stone-700 text-center">Transfer</span>
+        </a>
+
+        <a href="{% url 'pay_bills' %}"
+           class="bg-white rounded-xl border border-orange-100 p-5 flex flex-col items-center gap-3 hover:shadow-md hover:border-orange-300 transition cursor-pointer">
+            <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-orange-500">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
+                </svg>
+            </div>
+            <span class="text-xs font-semibold text-stone-700 text-center">Bayar Tagihan</span>
+        </a>
+
+        <a href="{% url 'purchase_digital' %}"
+           class="bg-white rounded-xl border border-orange-100 p-5 flex flex-col items-center gap-3 hover:shadow-md hover:border-orange-300 transition cursor-pointer">
+            <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-orange-500">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/>
+                </svg>
+            </div>
+            <span class="text-xs font-semibold text-stone-700 text-center">Beli Digital</span>
+        </a>
+
+        <a href="{% url 'view_history' %}"
+           class="bg-white rounded-xl border border-orange-100 p-5 flex flex-col items-center gap-3 hover:shadow-md hover:border-orange-300 transition cursor-pointer">
+            <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-orange-500">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                </svg>
+            </div>
+            <span class="text-xs font-semibold text-stone-700 text-center">Riwayat</span>
+        </a>
+    </div>
+
+    <!-- Recent transactions -->
+    <div class="mt-10">
+        <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-stone-900">Transaksi Terakhir</h2>
+            <a href="{% url 'view_history' %}" class="text-orange-600 text-sm font-medium hover:underline">Lihat semua →</a>
+        </div>
+
+        <div class="mt-4 bg-white rounded-2xl border border-orange-100 overflow-hidden">
+            {% if recent_txns %}
+            <table class="w-full">
+                <thead>
+                    <tr>
+                        <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Tanggal</th>
+                        <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Jenis</th>
+                        <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Jumlah</th>
+                        <th class="bg-orange-50 text-xs font-semibold uppercase tracking-wider text-stone-500 px-4 py-3 text-left">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for txn in recent_txns %}
+                    <tr class="border-b border-stone-100 hover:bg-orange-50 transition">
+                        <td class="px-4 py-3 text-sm text-stone-500">{{ txn.created_at|date:"d M Y, H:i" }}</td>
+                        <td class="px-4 py-3 text-sm text-stone-700 capitalize">{{ txn.transaction_type }}</td>
+                        <td class="px-4 py-3 text-sm font-semibold text-stone-900">Rp {{ txn.amount }}</td>
+                        <td class="px-4 py-3">
+                            {% if txn.status == 'success' %}
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Sukses</span>
+                            {% elif txn.status == 'failed' %}
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-700">Gagal</span>
+                            {% else %}
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Pending</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="py-12 text-center text-stone-400 text-sm">Belum ada transaksi.</div>
+            {% endif %}
+        </div>
+    </div>
+
+{% else %}
+    <div class="mt-6 bg-orange-50 border border-orange-200 rounded-xl p-4 text-sm text-orange-800">
+        Rekening belum tersedia. Hubungi teller untuk membuka rekening.
+    </div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Bayar Tagihan — LauSape Bank{% endblock %}
+{% block content %}
+
+<div class="max-w-lg mx-auto">
+    <div class="flex items-center gap-3 mb-6">
+        <a href="{% url 'dashboard' %}" class="text-stone-400 hover:text-orange-600 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+            </svg>
+        </a>
+        <h1 class="text-2xl font-bold text-stone-900">Bayar Tagihan</h1>
+    </div>
+
+    <!-- Account info -->
+    <div class="bg-orange-50 border border-orange-200 rounded-xl p-4 mb-6">
+        <div class="flex justify-between items-center text-sm">
+            <span class="text-stone-500 font-medium">Saldo tersedia</span>
+            <span class="font-bold text-orange-600">Rp {{ account.balance }}</span>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-orange-100 p-8">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-4">
+                <label for="id_biller_name" class="block text-sm font-medium text-stone-700 mb-1">Nama Biller</label>
+                <input type="text" name="biller_name" id="id_biller_name" maxlength="100"
+                       value="{{ form.biller_name.value|default:'' }}"
+                       class="w-full border border-stone-200 rounded-lg px-4 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition"
+                       placeholder="Misal: PLN, PDAM, Telkom">
+                {% for error in form.biller_name.errors %}
+                    <p class="text-rose-600 text-xs mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="mb-4">
+                <label for="id_reference_number" class="block text-sm font-medium text-stone-700 mb-1">Nomor Referensi</label>
+                <input type="text" name="reference_number" id="id_reference_number" maxlength="50"
+                       value="{{ form.reference_number.value|default:'' }}"
+                       class="w-full border border-stone-200 rounded-lg px-4 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition font-mono"
+                       placeholder="Nomor tagihan">
+                {% for error in form.reference_number.errors %}
+                    <p class="text-rose-600 text-xs mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="mb-2">
+                <label for="id_amount" class="block text-sm font-medium text-stone-700 mb-1">Jumlah Pembayaran</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-4 flex items-center text-stone-400 text-sm font-medium">Rp</span>
+                    <input type="number" name="amount" id="id_amount" step="0.01" min="0.01"
+                           value="{{ form.amount.value|default:'' }}"
+                           class="w-full border border-stone-200 rounded-lg pl-10 pr-4 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition"
+                           placeholder="0">
+                </div>
+                {% for error in form.amount.errors %}
+                    <p class="text-rose-600 text-xs mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <button type="submit"
+                    class="w-full mt-6 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2.5 rounded-lg transition text-sm">
+                Bayar Tagihan
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
